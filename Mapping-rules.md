@@ -53,5 +53,7 @@ Given the MARC record:
 | marc_map(650,subject)             |  `subject: "AlphaBetaGamma"` |
 | marc_map(650a,subject)            |  `subject: "AlphaBetaGamma"` |
 | marc_map(650a,subject.$append)    |  `subject: [ "Alpha", "Beta" , "Gamma" ] ` |
-| marc_map(650a,subject,split:1)    |  `subject: [ "Alpha", "Beta" , "Gamma" ] ` |
-| marc_map(650a,subject.$append,split:1)   |  `subject: [[ "Alpha" ,  "Beta" , "Gamma" ]] ` |
+| marc_map(650a,subject, split:1)    |  `subject: [ "Alpha", "Beta" , "Gamma" ] ` |
+| marc_map(650a,subject.$append, split:1)   |  `subject: [[ "Alpha" ,  "Beta" , "Gamma" ]] ` |
+| marc_map(650a,subject, split:1, nested_arrays:1)    |  `subject: [ ["Alpha"], ["Beta"] , ["Gamma"] ] ` |
+| marc_map(650a,subject.$append, split:1, nested_arrays:1)    |  `subject: [ [ ["Alpha"], ["Beta"] , ["Gamma"] ] ]` |
