@@ -12,20 +12,20 @@ Given the MARC record:
 | marc_map(245,title)            |  `title: "Title / Name"` |
 | marc_map(245a,title)           |  `title: "Title / "`     |
 
-Append adds the result to a list
+**Append adds the result to a list**
 
 |      |       |
 |------|-------|
 | marc_map(245,title.$append)    |  `title: [  "Title / Name" ] ` |
 | marc_map(245a,title.$append)   |  `title: [  "Title / " ] ` |
 
-Split creates a list out of subfields
+**Split creates a list out of subfields**
 
 |      |       |
 |------|-------|
 | marc_map(245,title, split:1)   |  `title: [  "Title / ", "Name" ] ` | 
 
-Nest for every field found
+**Nest for every field found**
 
 |      |       |
 |------|-------|
