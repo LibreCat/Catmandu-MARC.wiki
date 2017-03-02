@@ -25,14 +25,20 @@ Given the MARC record:
 |------|-------|
 | marc_map(245,title, split:1)   |  `title: [  "Title / ", "Name" ] ` | 
 
-**Nest for every field found**
+**Nest creates a list for every field found**
 
 |      |       |
 |------|-------|
 | marc_map(245, title, split:1, nested_arrays:1) | `title: [[  "Title / ", "Name" ]] ` | 
 
 
+**Field 500 has repeated subfields***
+
 |      |       |
 |------|-------|
 | marc_map(500,note)             |  `note: "ABCD"` |
 | marc_map(500a,note)            |  `note: "ABC"` |
+| marc_map(500,note.$append)     |  `note: [ "ABCD" ]` |
+| marc_map(500a,note.$append)    |  `note: [ "ABC" ]` |
+| marc_map(500,note, split:1)    |  `note: [ "A" , "B" , "C" , "D" ]` |
+| marc_map(500a,note, split:1)   |  `note: [ "A" , "B" , "C" ]` |
