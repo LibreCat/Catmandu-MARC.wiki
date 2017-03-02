@@ -79,6 +79,6 @@ Given the MARC record:
 |------|-------|
 | marc_map(***,all)             |  `all: "Title / NameABCDAlphaBetaGammaXYZ"` |
 | marc_map(***a,all)            |  `all: "Title / ABCAlphaBetaGammaXYZ"` |
-| marc_map(***a,all.$append)    |  `all: [ "Title / " , "ABC", "Alpha" , "Beta" , "Gamma" , "XY", "Z" ]` |
+| marc_map(***a,all.$append)    |  `all: [ "Title / ABCAlphaBetaGammaXYZ" ]` |
 | marc_map(***a,all, split:1)   |  `all: [ "Title / " , "A" , "B" , "C", "Alpha" , "Beta" , "Gamma" , "X" , "Y", "Z" ]` |
 | marc_map(***a,all, split:1, nested_arrays:1)   |  `all: [ ["Title / "] , ["A" , "B" , "C"], ["Alpha"] , ["Beta"] , ["Gamma"] , ["X" , "Y"], ["Z"] ]` |
