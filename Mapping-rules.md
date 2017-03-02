@@ -70,3 +70,4 @@ Given the MARC record:
 | marc_map(999a,local, split:1)   |  `local: [ "X" , "Y", "Z" ]` |
 | marc_map(999a,local.$append, split:1)   |  `local: [[ "X" , "Y", "Z" ]]` |
 | marc_map(999a,local, split:1, nested_arrays:1) | `local: [ ["X" , "Y"] , ["Z"] ]` |
+| marc_map(999a,local.$append, split:1, nested_arrays:1) | `local: [[ ["X" , "Y"] , ["Z"] ]]` |
