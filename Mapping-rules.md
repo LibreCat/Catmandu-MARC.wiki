@@ -65,3 +65,5 @@ Given the MARC record:
 |      |       |
 |------|-------|
 | marc_map(999,local)             |  `local: "XYZ"` |
+| marc_map(999a,local)            |  `local: "XYZ"` |
+| marc_map(999a,local.$append)    |  `local: [ "XY", "Z" ]` |
