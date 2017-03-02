@@ -71,3 +71,13 @@ Given the MARC record:
 | marc_map(999a,local.$append, split:1)   |  `local: [[ "X" , "Y", "Z" ]]` |
 | marc_map(999a,local, split:1, nested_arrays:1) | `local: [ ["X" , "Y"] , ["Z"] ]` |
 | marc_map(999a,local.$append, split:1, nested_arrays:1) | `local: [[ ["X" , "Y"] , ["Z"] ]]` |
+
+**The star (*) is a wildcard**
+
+(***) means take any field
+
+|      |       |
+|------|-------|
+| marc_map(***,all)             |  `all: "Title / NameABCDAlphaBetaGammaXYZ"` |
+| marc_map(***a,all)            |  `all: "Title / ABCAlphaBetaGammaXYZ"` |
+| marc_map(***a,all.$append)    |  `all: [ "Title / " , "ABC", "Alpha" , "Beta" , "Gamma" , "XY", "Z" ]` |
