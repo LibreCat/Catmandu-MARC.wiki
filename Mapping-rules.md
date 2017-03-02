@@ -42,3 +42,6 @@ Given the MARC record:
 | marc_map(500a,note.$append)    |  `note: [ "ABC" ]` |
 | marc_map(500,note, split:1)    |  `note: [ "A" , "B" , "C" , "D" ]` |
 | marc_map(500a,note, split:1)   |  `note: [ "A" , "B" , "C" ]` |
+| marc_map(500a,note, split:1, nested_arrays:1)   |  `note: [[ "A" , "B" , "C" ]]` |
+| marc_map(500a,note.$append, split:1) | `note : [[ "A" , "B" , "C" ]]` |
+| marc_map(500a,note.$append, split:1, nested_arrays: 1) | `note : [[[ "A" , "B" , "C" ]]]` |
