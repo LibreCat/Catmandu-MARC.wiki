@@ -32,7 +32,7 @@ Given the MARC record:
 | marc_map(245, title, split:1, nested_arrays:1) | `title: [[  "Title / ", "Name" ]] ` | 
 
 
-**Field 500 has repeated subfields***
+**Field 500 has repeated subfields**
 
 |      |       |
 |------|-------|
