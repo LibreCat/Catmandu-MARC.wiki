@@ -46,7 +46,7 @@ Given the MARC record:
 | marc_map(500a,note.$append, split:1) | `note : [[ "A" , "B" , "C" ]]` |
 | marc_map(500a,note.$append, split:1, nested_arrays: 1) | `note : [[[ "A" , "B" , "C" ]]]` |
 
-**Field 650 has is a repeated field***
+**Field 650 has is a repeated field**
 
 |      |       |
 |------|-------|
