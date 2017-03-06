@@ -14,6 +14,7 @@ Given the MARC record:
 | marc_map(245a,title)           |  `title: "Title / "`     |
 | marc_map(245$a,title)          |  `title: "Title / "`     |
 | marc_map(245ac,title)          |  `title: "Title / Name"` |
+| marc_map(245$a$c,title)          |  `title: "Title / Name"` |
 | marc_map(245ca,title)          |  `title: "Title / Name"` |
 | marc_map(245ca,title,pluck:1)  |  `title: "NameTitle / "` |
 | marc_map(245ca,title,pluck:1,join:" ")  |  `title: "Name Title / "` |
