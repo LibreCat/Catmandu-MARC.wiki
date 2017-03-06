@@ -71,14 +71,14 @@ Given the MARC record:
 | marc_map(999a,local, split:1, nested_arrays:1) | `local: [ ["X" , "Y"] , ["Z"] ]` |
 | marc_map(999a,local.$append, split:1, nested_arrays:1) | `local: [[ ["X" , "Y"] , ["Z"] ]]` |
 
-**The star (*) is a wildcard**
+**The dot (.) is a wildcard**
 
-(***) means take any field
+(...) means take any field
 
 |      |       |
 |------|-------|
-| marc_map(***,all)             |  `all: "Title / NameABCDAlphaBetaGammaXYZ"` |
-| marc_map(***a,all)            |  `all: "Title / ABCAlphaBetaGammaXYZ"` |
-| marc_map(***a,all.$append)    |  `all: [ "Title / ABCAlphaBetaGammaXYZ" ]` |
-| marc_map(***a,all, split:1)   |  `all: [ "Title / " , "A" , "B" , "C", "Alpha" , "Beta" , "Gamma" , "X" , "Y", "Z" ]` |
-| marc_map(***a,all, split:1, nested_arrays:1)   |  `all: [ ["Title / "] , ["A" , "B" , "C"], ["Alpha"] , ["Beta"] , ["Gamma"] , ["X" , "Y"], ["Z"] ]` |
+| marc_map(...,all)             |  `all: "Title / NameABCDAlphaBetaGammaXYZ"` |
+| marc_map(...a,all)            |  `all: "Title / ABCAlphaBetaGammaXYZ"` |
+| marc_map(...a,all.$append)    |  `all: [ "Title / ABCAlphaBetaGammaXYZ" ]` |
+| marc_map(...a,all, split:1)   |  `all: [ "Title / " , "A" , "B" , "C", "Alpha" , "Beta" , "Gamma" , "X" , "Y", "Z" ]` |
+| marc_map(...a,all, split:1, nested_arrays:1)   |  `all: [ ["Title / "] , ["A" , "B" , "C"], ["Alpha"] , ["Beta"] , ["Gamma"] , ["X" , "Y"], ["Z"] ]` |
