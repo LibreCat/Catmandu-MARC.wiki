@@ -175,7 +175,7 @@ marc_spec(...$a, invert:1) | `all: "Name"`
 
  Fix | Result
 ---- | ------
-marc_map(...a, all.$append)<br>marc_map(...$a, all.$append)<br>marc_spec(...$a, all.$append) | `all: [ "Title /", "ABC", "Alpha", "Beta", "Gamma", "XY", "Z" ]` 
+marc_map(...a, all.$append)<br>marc_map(...$a, all.$append)<br>marc_spec(...$a, all.$append) | `all: [ "Title / ", "ABC", "Alpha", "Beta", "Gamma", "XY", "Z" ]` 
 
 
 **Split creates a list out of subfields**
