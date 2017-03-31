@@ -28,23 +28,23 @@ marc_spec(245$a, title, invert:1) | `title: "Name"`
 
  Fix | Result
 ---- | ------
-marc_map(245, title.$append)<br>marc_spec(245, title.$append) | `title: [  "Title / Name" ] ` 
-marc_map(245a, title.$append)<br>marc_map(245$a, title.$append)<br>marc_spec(245$a, title.$append) | `title: [  "Title / " ] ` 
+marc_map(245, title.$append)<br>marc_spec(245, title.$append) | `title: ["Title / Name"]` 
+marc_map(245a, title.$append)<br>marc_map(245$a, title.$append)<br>marc_spec(245$a, title.$append) | `title: ["Title / "] ` 
 
 **Split creates a list out of subfields**
 
  Fix | Result
 ---- | ------
-marc_map(245, title, split:1)<br>marc_spec(245, title, split:1) | `title: [  "Title / ", "Name" ] `
-marc_map(245, title.$append, split:1)<br>marc_spec(245, title.$append, split:1) | `title: [[  "Title / ", "Name" ]]`
+marc_map(245, title, split:1)<br>marc_spec(245, title, split:1) | `title: ["Title / ", "Name"] `
+marc_map(245, title.$append, split:1)<br>marc_spec(245, title.$append, split:1) | `title: [["Title / ", "Name"]]`
 
 
 **Nest creates a list for every field found**
 
  Fix | Result
 ---- | ------
-marc_map(245, title, split:1, nested_arrays:1)<br>marc_spec(245, title, split:1, nested_arrays:1) | `title: [[  "Title / ", "Name" ]]`
-marc_map(245, title.$append, split:1, nested_arrays:1)<br>marc_spec(245, title.$append, split:1, nested_arrays:1) | `title: [[[  "Title / ", "Name" ]]]` 
+marc_map(245, title, split:1, nested_arrays:1)<br>marc_spec(245, title, split:1, nested_arrays:1) | `title: [["Title / ", "Name"]]`
+marc_map(245, title.$append, split:1, nested_arrays:1)<br>marc_spec(245, title.$append, split:1, nested_arrays:1) | `title: [[["Title / ", "Name"]]]` 
 
 ## Single field, repeated subfields
 
@@ -62,25 +62,25 @@ marc_spec(500$a, note, invert:1) | `note: "D"`
 
  Fix | Result
 ---- | ------
-marc_map(500, note.$append)<br>marc_spec(500, note.$append) | `note: [ "ABCD" ]` 
-marc_map(500a, note.$append)<br>marc_spec(500$a, note.$append) | `note: [ "ABC" ]` 
-marc_spec(500$a, note.$append, invert:1) | `note: [ "D" ]` 
+marc_map(500, note.$append)<br>marc_spec(500, note.$append) | `note: ["ABCD"]` 
+marc_map(500a, note.$append)<br>marc_spec(500$a, note.$append) | `note: ["ABC"]` 
+marc_spec(500$a, note.$append, invert:1) | `note: ["D"]` 
 
 **Split creates a list out of subfields**
 
  Fix | Result
 ---- | ------
-marc_map(500, note, split:1)<br> | `note: [ "A" , "B" , "C" , "D" ]` 
-marc_map(500a, note, split:1)<br>marc_map(500$a, note, split:1)<br>marc_spec(500$a, note, split:1) | `note: [ "A" , "B" , "C" ]`
-marc_map(500a, note.$append, split:1)<br>marc_map(500$a, note.$append, split:1)<br>marc_spec(500$a, note.$append, split:1) | `note : [[ "A" , "B" , "C" ]]` 
+marc_map(500, note, split:1)<br> | `note: ["A", "B", "C", "D"]` 
+marc_map(500a, note, split:1)<br>marc_map(500$a, note, split:1)<br>marc_spec(500$a, note, split:1) | `note: ["A", "B", "C"]`
+marc_map(500a, note.$append, split:1)<br>marc_map(500$a, note.$append, split:1)<br>marc_spec(500$a, note.$append, split:1) | `note : [["A", "B", "C"]]` 
 
 
 **Nest creates a list for every field found**
 
  Fix | Result
 ---- | ------
-marc_map(500a, note, split:1, nested_arrays:1)<br>marc_map(500$a, note, split:1, nested_arrays:1)<br>marc_spec(500$a, note, split:1, nested_arrays:1) | `note: [[ "A" , "B" , "C" ]]`
-marc_map(500a, note.$append, split:1, nested_arrays: 1)<br>marc_map(500$a, note.$append, split:1, nested_arrays: 1)<br>marc_spec(500$a, note.$append, split:1, nested_arrays: 1) | `note : [[[ "A" , "B" , "C" ]]]` 
+marc_map(500a, note, split:1, nested_arrays:1)<br>marc_map(500$a, note, split:1, nested_arrays:1)<br>marc_spec(500$a, note, split:1, nested_arrays:1) | `note: [["A", "B", "C"]]`
+marc_map(500a, note.$append, split:1, nested_arrays: 1)<br>marc_map(500$a, note.$append, split:1, nested_arrays: 1)<br>marc_spec(500$a, note.$append, split:1, nested_arrays: 1) | `note : [[["A", "B", "C"]]]` 
 
 ## Repeated Field, no subfield repetition
 
@@ -99,21 +99,21 @@ marc_map(650a, subject)<br>marc_map(650$a, subject)<br>marc_spec(650$a, subject)
 
  Fix | Result
 ---- | ------
-marc_map(650a, subject.$append)<br>marc_map(650$a, subject.$append)<br>marc_spec(650$a, subject.$append) | `subject: [ "Alpha", "Beta" , "Gamma" ] ` 
+marc_map(650a, subject.$append)<br>marc_map(650$a, subject.$append)<br>marc_spec(650$a, subject.$append) | `subject: ["Alpha", "Beta", "Gamma"] ` 
 
 **Split creates a list out of subfields**
 
  Fix | Result
 ---- | ------
-marc_map(650a, subject, split:1)<br>marc_map(650$a, subject, split:1)<br>marc_spec(650$a, subject, split:1) | `subject: [ "Alpha", "Beta" , "Gamma" ] ` 
-marc_map(650a, subject.$append, split:1)<br>marc_map(650$a, subject.$append, split:1)<br>marc_spec(650$a, subject.$append, split:1) | `subject: [[ "Alpha" , "Beta" , "Gamma" ]] ` 
+marc_map(650a, subject, split:1)<br>marc_map(650$a, subject, split:1)<br>marc_spec(650$a, subject, split:1) | `subject: ["Alpha", "Beta", "Gamma"] ` 
+marc_map(650a, subject.$append, split:1)<br>marc_map(650$a, subject.$append, split:1)<br>marc_spec(650$a, subject.$append, split:1) | `subject: [["Alpha", "Beta", "Gamma"]] ` 
 
 **Nest creates a list for every field found**
 
  Fix | Result
 ---- | ------
-marc_map(650a, subject, split:1, nested_arrays:1)<br>marc_map(650$a, subject, split:1, nested_arrays:1)<br>marc_spec(650$a, subject, split:1, nested_arrays:1) | `subject: [["Alpha"], ["Beta"] , ["Gamma"]] ` 
-marc_map(650a, subject.$append, split:1, nested_arrays:1)<br>marc_map(650$a, subject.$append, split:1, nested_arrays:1)<br>marc_spec(650$a, subject.$append, split:1, nested_arrays:1) | `subject: [[["Alpha"], ["Beta"] , ["Gamma"]]]` 
+marc_map(650a, subject, split:1, nested_arrays:1)<br>marc_map(650$a, subject, split:1, nested_arrays:1)<br>marc_spec(650$a, subject, split:1, nested_arrays:1) | `subject: [["Alpha"], ["Beta"], ["Gamma"]] ` 
+marc_map(650a, subject.$append, split:1, nested_arrays:1)<br>marc_map(650$a, subject.$append, split:1, nested_arrays:1)<br>marc_spec(650$a, subject.$append, split:1, nested_arrays:1) | `subject: [[["Alpha"], ["Beta"], ["Gamma"]]]` 
 
 ## Repeated field with repeated subfields
 
@@ -133,23 +133,23 @@ marc_map(999a, local)<br>marc_map(999$a, local)<br>marc_spec(999$a, local) | `lo
 
  Fix | Result
 ---- | ------
-marc_map(999a, local.$append)<br>marc_map(999$a, local.$append)<br>marc_spec(999$a, local.$append) | `local: [ "XY", "Z" ]` 
+marc_map(999a, local.$append)<br>marc_map(999$a, local.$append)<br>marc_spec(999$a, local.$append) | `local: ["XY", "Z"]` 
 
 
 **Split creates a list out of subfields**
 
  Fix | Result
 ---- | ------
-marc_map(999a, local, split:1)<br>marc_map(999$a, local, split:1)<br>marc_spec(999$a, local, split:1) | `local: [ "X" , "Y", "Z" ]` 
-marc_map(999a, local.$append, split:1)<br>marc_map(999$a, local.$append, split:1)<br>marc_spec(999$a, local.$append, split:1) | `local: [[ "X" , "Y", "Z" ]]` 
+marc_map(999a, local, split:1)<br>marc_map(999$a, local, split:1)<br>marc_spec(999$a, local, split:1) | `local: ["X", "Y", "Z"]` 
+marc_map(999a, local.$append, split:1)<br>marc_map(999$a, local.$append, split:1)<br>marc_spec(999$a, local.$append, split:1) | `local: [["X", "Y", "Z"]]` 
 
 
 **Nest creates a list for every field found**
 
  Fix | Result
 ---- | ------
-marc_map(999a, local, split:1, nested_arrays:1)<br>marc_map(999$a, local, split:1, nested_arrays:1)<br>marc_spec(999$a, local, split:1, nested_arrays:1) | `local: [ ["X" , "Y"] , ["Z"] ]` 
-marc_map(999a, local.$append, split:1, nested_arrays:1)<br>marc_map(999$a, local.$append, split:1, nested_arrays:1)<br>marc_spec(999$a, local.$append, split:1, nested_arrays:1) | `local: [[ ["X" , "Y"] , ["Z"] ]]` 
+marc_map(999a, local, split:1, nested_arrays:1)<br>marc_map(999$a, local, split:1, nested_arrays:1)<br>marc_spec(999$a, local, split:1, nested_arrays:1) | `local: [["X", "Y"], ["Z"]]` 
+marc_map(999a, local.$append, split:1, nested_arrays:1)<br>marc_map(999$a, local.$append, split:1, nested_arrays:1)<br>marc_spec(999$a, local.$append, split:1, nested_arrays:1) | `local: [[["X", "Y"], ["Z"]]]` 
 
 ## Referencing the whole record
 
@@ -175,18 +175,20 @@ marc_spec(...$a, invert:1) | `all: "Name"`
 
  Fix | Result
 ---- | ------
-marc_map(...a, all.$append)<br>marc_map(...$a, all.$append)<br>marc_spec(...$a, all.$append) | `all: [ "Title / ", "ABC", "Alpha", "Beta", "Gamma", "XY", "Z" ]` 
+marc_map(...a, all.$append)<br>marc_map(...$a, all.$append)<br>marc_spec(...$a, all.$append) | `all: ["Title / ", "ABC", "Alpha", "Beta", "Gamma", "XY", "Z"]` 
 
 
 **Split creates a list out of subfields**
 
  Fix | Result
 ---- | ------
-marc_map(...a, all, split:1)<br>marc_map(...$a, all, split:1)<br>marc_spec(...$a, all, split:1) | `all: [ "Title / " , "A" , "B" , "C", "Alpha" , "Beta" , "Gamma" , "X" , "Y", "Z" ]` 
+marc_map(...a, all, split:1)<br>marc_map(...$a, all, split:1)<br>marc_spec(...$a, all, split:1) | `all: ["Title / ", "A", "B", "C", "Alpha", "Beta", "Gamma", "X", "Y", "Z"]`
+marc_map(...a, all.$append, split:1)<br>marc_map(...$a, all.$append, split:1)<br>marc_spec(...$a, all.$append, split:1) | `all: [["Title / ", "A", "B", "C", "Alpha", "Beta", "Gamma", "X", "Y", "Z"]]` 
 
 
 **Nest creates a list for every field found**
 
  Fix | Result
 ---- | ------
-marc_map(...a, all, split:1, nested_arrays:1)<br>marc_map(...$a, all, split:1, nested_arrays:1)<br>marc_spec(...$a, all, split:1, nested_arrays:1) | `all: [ ["Title / "], ["A" , "B" , "C"], ["Alpha"] , ["Beta"] , ["Gamma"] , ["X" , "Y"], ["Z"]]`
+marc_map(...a, all, split:1, nested_arrays:1)<br>marc_map(...$a, all, split:1, nested_arrays:1)<br>marc_spec(...$a, all, split:1, nested_arrays:1) | `all: [["Title / "], ["A", "B", "C"], ["Alpha"], ["Beta"], ["Gamma"], ["X", "Y"], ["Z"]]`
+marc_map(...a, all.$append, split:1, nested_arrays:1)<br>marc_map(...$a, all.$append, split:1, nested_arrays:1)<br>marc_spec(...$a, all.$append, split:1, nested_arrays:1) | `all: [[["Title / "], ["A", "B", "C"], ["Alpha"], ["Beta"], ["Gamma"], ["X", "Y"], ["Z"]]]`
