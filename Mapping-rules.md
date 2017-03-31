@@ -35,13 +35,16 @@ marc_map(245a, title.$append)<br>marc_map(245$a, title.$append)<br>marc_spec(245
 
  Fix | Result
 ---- | ------
-marc_map(245, title, split:1)<br>marc_spec(245, title, split:1) | `title: [  "Title / ", "Name" ] ` 
+marc_map(245, title, split:1)<br>marc_spec(245, title, split:1) | `title: [  "Title / ", "Name" ] `
+marc_map(245, title.$append, split:1)<br>marc_spec(245, title.$append, split:1) | `title: [[  "Title / ", "Name" ]]`
+
 
 **Nest creates a list for every field found**
 
  Fix | Result
 ---- | ------
-marc_map(245, title, split:1, nested_arrays:1)<br>marc_spec(245, title, split:1, nested_arrays:1) | `title: [[  "Title / ", "Name" ]] ` 
+marc_map(245, title, split:1, nested_arrays:1)<br>marc_spec(245, title, split:1, nested_arrays:1) | `title: [[  "Title / ", "Name" ]]`
+marc_map(245, title.$append, split:1, nested_arrays:1)<br>marc_spec(245, title.$append, split:1, nested_arrays:1) | `title: [[[  "Title / ", "Name" ]]]` 
 
 ## Single field, repeated subfields
 
@@ -68,15 +71,15 @@ marc_spec(500$a, note.$append, invert:1) | `note: [ "D" ]`
  Fix | Result
 ---- | ------
 marc_map(500, note, split:1)<br> | `note: [ "A" , "B" , "C" , "D" ]` 
-marc_map(500a, note, split:1)<br>marc_map(500$a, note, split:1)<br>marc_spec(500$a, note, split:1) | `note: [ "A" , "B" , "C" ]` 
+marc_map(500a, note, split:1)<br>marc_map(500$a, note, split:1)<br>marc_spec(500$a, note, split:1) | `note: [ "A" , "B" , "C" ]`
+marc_map(500a, note.$append, split:1)<br>marc_map(500$a, note.$append, split:1)<br>marc_spec(500$a, note.$append, split:1) | `note : [[ "A" , "B" , "C" ]]` 
 
 
 **Nest creates a list for every field found**
 
  Fix | Result
 ---- | ------
-marc_map(500a, note, split:1, nested_arrays:1)<br>marc_map(500$a, note, split:1, nested_arrays:1)<br>marc_spec(500$a, note, split:1, nested_arrays:1) | `note: [[ "A" , "B" , "C" ]]` 
-marc_map(500a, note.$append, split:1)<br>marc_map(500$a, note.$append, split:1)<br>marc_spec(500$a, note.$append, split:1) | `note : [[ "A" , "B" , "C" ]]` 
+marc_map(500a, note, split:1, nested_arrays:1)<br>marc_map(500$a, note, split:1, nested_arrays:1)<br>marc_spec(500$a, note, split:1, nested_arrays:1) | `note: [[ "A" , "B" , "C" ]]`
 marc_map(500a, note.$append, split:1, nested_arrays: 1)<br>marc_map(500$a, note.$append, split:1, nested_arrays: 1)<br>marc_spec(500$a, note.$append, split:1, nested_arrays: 1) | `note : [[[ "A" , "B" , "C" ]]]` 
 
 ## Repeated Field, no subfield repetition
